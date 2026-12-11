@@ -1,0 +1,21 @@
+[
+  {
+    "name": "pedraforca",
+    "bounds": [
+      391000,
+      4675000,
+      395000,
+      4678000
+    ],
+    "dem": {
+      "url": "regions/pedraforca.dem.bin",
+      "width": 2001,
+      "height": 1501,
+      "resolution": 2,
+      "surface": true,
+      "nodata": -9999,
+      "originE": 391000,
+      "originN": 4678002
+    }
+  }
+]

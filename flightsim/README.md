@@ -5,6 +5,7 @@ Arcade flight over real terrain in three.js (WebGL2). No crashes: you skim over 
 ```sh
 npm install
 npm run dev      # http://localhost:5174
+npm run build:pages   # static build for GitHub Pages → ../docs (no LiDAR point clouds)
 ```
 
 ## Controls

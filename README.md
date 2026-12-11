@@ -10,6 +10,13 @@ Catalonia. Each app is a separate npm project with its own README.
 | [`viewer3/`](viewer3/README.md) | 5176 | Copy of the viewer for 64 older ICGC "lidarcat v01" 2 km tiles (2015, no RGB). |
 | [`flightsim/`](flightsim/README.md) | 5174 | Arcade flight over all of Catalonia: streamed elevation and orthophotos, LiDAR detail regions (Pedraforca, Vilanova), ICGC 3D city models for 30 towns, guided routes, minimap. |
 
+## Live demo
+
+The flight sim is published with GitHub Pages from the `docs/` folder:
+**https://rrafols.github.io/cat_flight_sim/** (once Pages is enabled; see below).
+The web build has the 3D cities and the Pedraforca LiDAR elevation model, but no LiDAR point clouds
+(too large for GitHub Pages).
+
 ## Quick start
 
 ```sh
@@ -23,6 +30,19 @@ servers. Its LiDAR detail regions and the viewers need local data (see below).
 
 Requirements: Node 20+ and a WebGL2 browser. Building data also needs PDAL and GDAL
 (`brew install pdal gdal`).
+
+### GitHub Pages
+
+`docs/` is a build of `flightsim/`, committed so GitHub Pages can serve it. Rebuild it after
+changing the sim:
+
+```sh
+cd flightsim && npm run build:pages    # → ../docs
+```
+
+The build uses relative paths, copies the 3D city index, and keeps only LiDAR elevation models
+under 50 MB (point clouds are left out). To publish: repository **Settings → Pages → Build and
+deployment → Deploy from a branch → `main` / `/docs`**.
 
 ## Data that is not in the repository
 
@@ -44,7 +64,8 @@ Coordinates throughout are ETRS89 / UTM zone 31N (EPSG:25831), the CRS of the IC
 
 ```
 .
-├── README.md, .gitignore
+├── README.md, LICENSE, NOTICE, .gitignore
+├── docs/                 GitHub Pages build of flightsim (npm run build:pages)
 ├── *.laz                 ICGC LiDAR tiles, Pedraforca (ignored)
 ├── vilanova/             ICGC LiDAR tiles, Vilanova i la Geltrú (ignored)
 ├── viewer/  viewer2/  viewer3/

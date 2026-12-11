@@ -63,7 +63,7 @@ interface RegionManifest {
   name: string;
   bounds: [number, number, number, number];
   dem: { url: string; width: number; height: number; resolution: number; originE: number; originN: number };
-  copc: string;
+  copc?: string; // absent in the GitHub Pages build (too large to host)
 }
 
 async function loadRegions() {
@@ -78,6 +78,7 @@ async function loadRegions() {
   for (const r of manifest) {
     const buf = await (await fetch(`${import.meta.env.BASE_URL}${r.dem.url}`)).arrayBuffer();
     dems.push({ name: r.name, ...r.dem, data: new Float32Array(buf) });
+    if (!r.copc) continue;
     try {
       const pc = await PointCloud.load(`${import.meta.env.BASE_URL}${r.copc}`);
       pc.position.set(pc.origin[0] - WORLD_ORIGIN[0], pc.origin[1] - WORLD_ORIGIN[1], pc.origin[2]);

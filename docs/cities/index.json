@@ -1,0 +1,434 @@
+[
+ {
+  "id": "2014506_girona_o3dmcesium",
+  "file": "2014506_Girona_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene/2014506_Girona_O3DmCesium.json",
+  "tileset": "cities/2014506_girona_o3dmcesium.json",
+  "sphere": [
+   4742257.22395205,
+   234012.687645711,
+   4244649.4262315,
+   1250.50619262149
+  ]
+ },
+ {
+  "id": "2015503_lleida_o3dmcesium",
+  "file": "2015503_Lleida_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-0/2015503_Lleida_O3DmCesium.json",
+  "tileset": "cities/2015503_lleida_o3dmcesium.json",
+  "sphere": [
+   4775202.10285253,
+   52329.9671100053,
+   4213939.72955057,
+   4364.86344609608
+  ]
+ },
+ {
+  "id": "2015504_tarragona_o3dmcesium",
+  "file": "2015504_Tarragona_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-1/2015504_Tarragona_O3DmCesium.json",
+  "tileset": "cities/2015504_tarragona_o3dmcesium.json",
+  "sphere": [
+   4811526.20827866,
+   103786.565029894,
+   4171649.09518141,
+   5657.9300332044
+  ]
+ },
+ {
+  "id": "2015505_rubi_o3dmcesium",
+  "file": "2015505_Rubi_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-2/2015505_Rubi_O3DmCesium.json",
+  "tileset": "cities/2015505_rubi_o3dmcesium.json",
+  "sphere": [
+   4781961.51822107,
+   169271.500379075,
+   4203431.9237365,
+   3931.65742656886
+  ]
+ },
+ {
+  "id": "2015506_lloretdemar_o3dmcesium",
+  "file": "2015506_LloretdeMar_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-3/2015506_LloretdeMar_O3DmCesium.json",
+  "tileset": "cities/2015506_lloretdemar_o3dmcesium.json",
+  "sphere": [
+   4763302.97310069,
+   236892.161719177,
+   4221084.12374724,
+   4723.04183178042
+  ]
+ },
+ {
+  "id": "2016504_tarrega_o3dmcesium",
+  "file": "2016504_Tarrega_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-4/2016504_Tarrega_O3DmCesium.json",
+  "tileset": "cities/2016504_tarrega_o3dmcesium.json",
+  "sphere": [
+   4772132.35360189,
+   94640.9705692635,
+   4217136.89623342,
+   2766.34220717782
+  ]
+ },
+ {
+  "id": "2016505_cervera_o3dmcesium",
+  "file": "2016505_Cervera_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-5/2016505_Cervera_O3DmCesium.json",
+  "tileset": "cities/2016505_cervera_o3dmcesium.json",
+  "sphere": [
+   4770570.08212155,
+   106025.798863996,
+   4218748.55380263,
+   1693.39458895431
+  ]
+ },
+ {
+  "id": "2018502_manresa_o3dmcesium",
+  "file": "2018502_Manresa_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-6/2018502_Manresa_O3DmCesium.json",
+  "tileset": "cities/2018502_manresa_o3dmcesium.json",
+  "sphere": [
+   4765046.10416551,
+   152068.034996839,
+   4223203.5109204,
+   3317.16217537961
+  ]
+ },
+ {
+  "id": "2017509_solsona_o3dmcesium",
+  "file": "2017509_Solsona_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-7/2017509_Solsona_O3DmCesium.json",
+  "tileset": "cities/2017509_solsona_o3dmcesium.json",
+  "sphere": [
+   4746378.00292982,
+   125988.191743387,
+   4245684.31598494,
+   1713.72517408531
+  ]
+ },
+ {
+  "id": "2017510_vic_o3dmcesium",
+  "file": "2017510_Vic_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-8/2017510_Vic_O3DmCesium.json",
+  "tileset": "cities/2017510_vic_o3dmcesium.json",
+  "sphere": [
+   4749306.4404586,
+   186897.195852213,
+   4239767.96466959,
+   2077.37224434925
+  ]
+ },
+ {
+  "id": "2017511_stacolomafarners_cesium",
+  "file": "2017511_StaColomaFarners_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-9/2017511_StaColomaFarners_Cesium.json",
+  "tileset": "cities/2017511_stacolomafarners_cesium.json",
+  "sphere": [
+   4752438.06078259,
+   221212.654000349,
+   4234412.3802655,
+   2226.66935487592
+  ]
+ },
+ {
+  "id": "2017512_labisbal_o3dmcesium",
+  "file": "2017512_LaBisbal_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-10/2017512_LaBisbal_O3DmCesium.json",
+  "tileset": "cities/2017512_labisbal_o3dmcesium.json",
+  "sphere": [
+   4743306.4415854,
+   251769.003898578,
+   4242468.58533865,
+   1808.50292906481
+  ]
+ },
+ {
+  "id": "2018504_vendrell_zona1_o3dmcesium",
+  "file": "2018504_Vendrell_zona1_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-11/2018504_Vendrell_zona1_O3DmCesium.json",
+  "tileset": "cities/2018504_vendrell_zona1_o3dmcesium.json",
+  "sphere": [
+   4802892.67248657,
+   128698.851003377,
+   4181028.76365288,
+   3195.68721466949
+  ]
+ },
+ {
+  "id": "2018504_vendrell_zona2_o3dmcesium",
+  "file": "2018504_Vendrell_zona2_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-12/2018504_Vendrell_zona2_O3DmCesium.json",
+  "tileset": "cities/2018504_vendrell_zona2_o3dmcesium.json",
+  "sphere": [
+   4805204.32352572,
+   128043.831449342,
+   4178645.90139017,
+   4276.44237159362
+  ]
+ },
+ {
+  "id": "2018517_badalona_o3dmcesium",
+  "file": "2018517_Badalona_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-13/2018517_Badalona_O3DmCesium.json",
+  "tileset": "cities/2018517_badalona_o3dmcesium.json",
+  "sphere": [
+   4783542.61143343,
+   187106.498613148,
+   4201009.82500054,
+   4836.18208164635
+  ]
+ },
+ {
+  "id": "2018520_montornes_o3dmcesium",
+  "file": "2018520_Montornes_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-14/2018520_Montornes_O3DmCesium.json",
+  "tileset": "cities/2018520_montornes_o3dmcesium.json",
+  "sphere": [
+   4776398.39652426,
+   188350.998381241,
+   4208857.50938615,
+   3515.6680348769
+  ]
+ },
+ {
+  "id": "2018523_santjoandespi_o3dmcesium",
+  "file": "2018523_SantJoanDespi_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-15/2018523_SantJoanDespi_O3DmCesium.json",
+  "tileset": "cities/2018523_santjoandespi_o3dmcesium.json",
+  "sphere": [
+   4791054.02045349,
+   172139.765463479,
+   4192882.89220046,
+   2786.58227705369
+  ]
+ },
+ {
+  "id": "2019501_montblanc_cesium",
+  "file": "2019501_Montblanc_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-16/2019501_Montblanc_Cesium.json",
+  "tileset": "cities/2019501_montblanc_cesium.json",
+  "sphere": [
+   4792421.44232334,
+   96883.8481049137,
+   4194571.13717454,
+   3807.8004361986
+  ]
+ },
+ {
+  "id": "rodater_o3d_cesium",
+  "file": "RodaTer_O3D_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-17/RodaTer_O3D_Cesium.json",
+  "tileset": "cities/rodater_o3d_cesium.json",
+  "sphere": [
+   4745089.16002482,
+   191310.573243133,
+   4244261.38332961,
+   1803.83160180109
+  ]
+ },
+ {
+  "id": "2019503_vallbona_o3dmcesium",
+  "file": "2019503_Vallbona_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-18/2019503_Vallbona_O3DmCesium.json",
+  "tileset": "cities/2019503_vallbona_o3dmcesium.json",
+  "sphere": [
+   4780611.11989112,
+   142308.93866981,
+   4206254.91159343,
+   1952.51819944556
+  ]
+ },
+ {
+  "id": "2019520_balaguer_cesium",
+  "file": "2019520_Balaguer_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-19/2019520_Balaguer_Cesium.json",
+  "tileset": "cities/2019520_balaguer_cesium.json",
+  "sphere": [
+   4762671.74404601,
+   67286.3142502782,
+   4228140.43359691,
+   3931.36534110699
+  ]
+ },
+ {
+  "id": "2019521_pinedamar_cesium",
+  "file": "2019521_PinedaMar_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-20/2019521_PinedaMar_Cesium.json",
+  "tileset": "cities/2019521_pinedamar_cesium.json",
+  "sphere": [
+   4769650.99136485,
+   222653.892936365,
+   4215007.38641083,
+   3351.37056798394
+  ]
+ },
+ {
+  "id": "2019524_borgesblanques_cesium",
+  "file": "2019524_BorgesBlanques_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-21/2019524_BorgesBlanques_Cesium.json",
+  "tileset": "cities/2019524_borgesblanques_cesium.json",
+  "sphere": [
+   4782531.19028149,
+   72704.4801428519,
+   4205780.81590992,
+   2829.71434492234
+  ]
+ },
+ {
+  "id": "2020501_valls_cesium",
+  "file": "2020501_Valls_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-22/2020501_Valls_Cesium.json",
+  "tileset": "cities/2020501_valls_cesium.json",
+  "sphere": [
+   4797832.83415836,
+   105212.963090321,
+   4187603.67177642,
+   4248.83125906565
+  ]
+ },
+ {
+  "id": "2020503_reus_cesium",
+  "file": "2020503_Reus_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-23/2020503_Reus_Cesium.json",
+  "tileset": "cities/2020503_reus_cesium.json",
+  "sphere": [
+   4809216.25022804,
+   92693.3489491693,
+   4174826.50654328,
+   5511.05370161815
+  ]
+ },
+ {
+  "id": "2020506_olot_model3dmcesium",
+  "file": "2020506_Olot_model3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-24/2020506_Olot_model3DmCesium.json",
+  "tileset": "cities/2020506_olot_model3dmcesium.json",
+  "sphere": [
+   4729586.55053495,
+   205212.478572039,
+   4261216.33263626,
+   4097.24784019575
+  ]
+ },
+ {
+  "id": "2020518_figueres_cesium",
+  "file": "2020518_Figueres_Cesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-25/2020518_Figueres_Cesium.json",
+  "tileset": "cities/2020518_figueres_cesium.json",
+  "sphere": [
+   4721087.63919391,
+   245369.55644299,
+   4267511.79675727,
+   4889.85296149195
+  ]
+ },
+ {
+  "id": "2018517_stadria_o3dmcesium",
+  "file": "2018517_StAdria_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-26/2018517_StAdria_O3DmCesium.json",
+  "tileset": "cities/2018517_stadria_o3dmcesium.json",
+  "sphere": [
+   4786104.52937612,
+   185335.643814367,
+   4198060.30717976,
+   2869.41042545007
+  ]
+ },
+ {
+  "id": "2017503_mollerussa_o3dmcesium",
+  "file": "2017503_Mollerussa_O3DmCesium",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-27/2017503_Mollerussa_O3DmCesium.json",
+  "tileset": "cities/2017503_mollerussa_o3dmcesium.json",
+  "sphere": [
+   4774101.47720952,
+   74432.3048786216,
+   4215139.21339422,
+   1801.68714528336
+  ]
+ },
+ {
+  "id": "barcelona-1",
+  "name": "Barcelona · 1",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-28/Bloc1/Scene/root.json",
+  "tileset": "cities/barcelona-1.json",
+  "sphere": [
+   4786969.068345474,
+   175411.82409586696,
+   4197702.363317907,
+   4836.978972299467
+  ]
+ },
+ {
+  "id": "barcelona-2",
+  "name": "Barcelona · 2",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-28/Bloc2/Scene/root.json",
+  "tileset": "cities/barcelona-2.json",
+  "sphere": [
+   4785801.902581535,
+   179953.59622742995,
+   4198660.646110947,
+   2973.909933001818
+  ]
+ },
+ {
+  "id": "barcelona-3",
+  "name": "Barcelona · 3",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-28/Bloc3/Scene/root.json",
+  "tileset": "cities/barcelona-3.json",
+  "sphere": [
+   4784757.614554382,
+   182616.13746344202,
+   4199518.887000585,
+   3581.2081001998117
+  ]
+ },
+ {
+  "id": "barcelona-4",
+  "name": "Barcelona · 4",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-28/Bloc4/Scene/root.json",
+  "tileset": "cities/barcelona-4.json",
+  "sphere": [
+   4789029.709480949,
+   178335.72169979516,
+   4194855.497311472,
+   3986.12739453694
+  ]
+ },
+ {
+  "id": "barcelona-5",
+  "name": "Barcelona · 5",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-28/Bloc5/Scene/root.json",
+  "tileset": "cities/barcelona-5.json",
+  "sphere": [
+   4788068.795426406,
+   181641.26221571275,
+   4195796.700970907,
+   3992.1501897866456
+  ]
+ },
+ {
+  "id": "barcelona-6",
+  "name": "Barcelona · 6",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-28/Bloc6/Scene/root.json",
+  "tileset": "cities/barcelona-6.json",
+  "sphere": [
+   4787046.857625885,
+   184159.26831158914,
+   4196751.830230624,
+   3733.1908749572212
+  ]
+ },
+ {
+  "id": "barcelona-7",
+  "name": "Barcelona · 7",
+  "source": "https://geoserveis.icgc.cat/servei/catalunya/ciutats/3dtiles/v1/Scene-28/Bloc7/Scene/root.json",
+  "tileset": "cities/barcelona-7.json",
+  "sphere": [
+   4791478.339311113,
+   179976.08574413788,
+   4191797.233858471,
+   5812.184447978203
+  ]
+ }
+]
