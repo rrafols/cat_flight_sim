@@ -1,0 +1,23 @@
+{
+  "name": "laz-viewer3",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:copc": "scripts/build-copc.sh $HOME/Downloads/lidarzt1796862773287 public/data/cloud.tmp.copc.laz && mv public/data/cloud.tmp.copc.laz public/data/cloud.copc.laz"
+  },
+  "dependencies": {
+    "laz-perf": "^0.0.7",
+    "lil-gui": "^0.21.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/emscripten": "^1.41.6",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

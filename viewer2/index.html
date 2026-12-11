@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAZ viewer 2 · tile 393563</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1117; color: #e6edf3;
+        font: 12px/1.45 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      #app { position: fixed; inset: 0; }
+      canvas { display: block; outline: none; }
+      .panel { position: fixed; background: rgba(13, 17, 23, 0.82); border: 1px solid #30363d;
+        border-radius: 6px; padding: 8px 10px; pointer-events: none; backdrop-filter: blur(4px); }
+      #stats { top: 10px; left: 10px; font-variant-numeric: tabular-nums; white-space: pre; }
+      #pick { bottom: 10px; left: 10px; white-space: pre; font-variant-numeric: tabular-nums; }
+      #help { bottom: 10px; right: 10px; color: #9da7b3; }
+      #help kbd { background: #21262d; border: 1px solid #30363d; border-radius: 3px; padding: 0 4px; color: #e6edf3; }
+      #status { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; }
+      .measure-label { position: fixed; left: 0; top: 0; background: rgba(13, 17, 23, 0.85);
+        border: 1px solid #ffeb3b; border-radius: 4px; padding: 4px 6px; pointer-events: none;
+        font-variant-numeric: tabular-nums; }
+      .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="stats" class="panel" hidden></div>
+    <div id="pick" class="panel" hidden></div>
+    <div id="help" class="panel">
+      <kbd>drag</kbd> orbit · <kbd>right-drag</kbd> pan · <kbd>scroll</kbd> zoom to cursor<br />
+      <kbd>double-click</kbd> focus point · <kbd>click</kbd> inspect · <kbd>M</kbd> measure mode
+    </div>
+    <div id="status" class="panel">Opening point cloud…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

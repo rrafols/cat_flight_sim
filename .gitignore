@@ -1,0 +1,13 @@
+# Dependencies and builds
+node_modules/
+dist/
+.DS_Store
+
+# LiDAR source tiles and derived data: large, rebuilt by the scripts
+# (viewer/scripts/build-copc.sh, flightsim/scripts/build-region.sh)
+*.laz
+*.las
+*.part
+*.tif
+flightsim/.cache/
+flightsim/public/regions/*.bin

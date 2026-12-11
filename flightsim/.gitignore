@@ -1,0 +1,4 @@
+node_modules
+dist
+public/regions/*.laz
+public/regions/*.bin
