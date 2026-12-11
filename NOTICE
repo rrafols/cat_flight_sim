@@ -1,0 +1,38 @@
+Catalonia LiDAR: point-cloud viewers and flight sim
+Copyright 2026 Raimon Ràfols Montané
+
+The source code in this repository is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Data from the Institut Cartogràfic i Geològic de Catalunya (ICGC)
+------------------------------------------------------------------
+The following are NOT covered by the Apache License. They are derived from
+ICGC geoinformation and are distributed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/):
+
+  - flightsim/public/cities/  (index of ICGC's 3D city model tilesets,
+    merged into one file per town; the meshes themselves are streamed from
+    ICGC and are not included)
+  - any COPC point clouds and elevation grids built by the scripts
+    (viewer*/scripts/build-copc.sh, flightsim/scripts/build-region.sh)
+
+Credit: LiDAR territorial v3r1, Orthophoto of Catalonia and 3D city models of
+the Institut Cartogràfic i Geològic de Catalunya (ICGC), used under a CC BY 4.0
+license. Point clouds converted to COPC; 3D city tileset indexes merged; meshes
+reprojected to ETRS89 / UTM 31N in the browser.
+
+ICGC terms of re-use:
+https://www.icgc.cat/en/ICGC/Public-Information/Transparency/Re-use-information
+The 3D city models are assumed to fall under ICGC's general CC BY 4.0 terms;
+ICGC does not state this for them explicitly.
+
+Other data used at runtime (not included)
+-----------------------------------------
+Global elevation from AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/);
+see that page for the attribution of its sources.
+
+Third-party libraries (installed by npm, bundled into builds)
+-------------------------------------------------------------
+three.js (MIT), laz-perf (Apache-2.0), 3d-tiles-renderer (Apache-2.0),
+and their dependencies, under their own licences.
