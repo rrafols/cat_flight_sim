@@ -240,6 +240,7 @@ input.onKey = (code) => {
   else if (code === 'KeyM') minimap.visible = !minimap.visible;
   else if (code === 'KeyR') (guide.route ? stopRoute() : startRoute(0));
   else if (code === 'KeyN') guide.skip();
+  else if (code === 'KeyF') screenshot();
   else if (code === 'KeyL') {
     const w = where();
     console.log(w.place, w);
@@ -372,6 +373,29 @@ goTo(0);
 requestAnimationFrame(tick);
 void loadRegions();
 
+// ---------- Screenshot (key F): the 3D view only ----------
+/** Saves a PNG of the scene without the aircraft, the route arrow and pillar, or any panel. */
+function screenshot() {
+  const hidden = [aircraft.model, guide].filter((o) => o.visible);
+  hidden.forEach((o) => (o.visible = false));
+  renderer.render(scene, camera);
+  // Read the canvas in the same task as the render (the drawing buffer is not preserved).
+  const canvas = renderer.domElement;
+  const w = where();
+  const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
+  const name = `catalonia-${w.lat}N-${w.lon}E-hdg${w.heading}-${stamp}.png`;
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30_000);
+    toast(`📷 Saved ${canvas.width}×${canvas.height}<br><small>${name}</small>`, 2500);
+  }, 'image/png');
+  hidden.forEach((o) => (o.visible = true));
+}
+
 // ---------- Position export (console: where(), key L) ----------
 /** Current aircraft position and heading, plus a line ready to paste into src/places.ts. */
 function where() {
@@ -393,5 +417,5 @@ function where() {
 Object.assign(window, { where });
 
 if (import.meta.env.DEV) {
-  Object.assign(window, { sim: { aircraft, terrain, cities, guide, startRoute, camera, clouds, goTo, where, input, minimap, setCam: (m: CamMode) => { camMode = m; camInit = false; } } });
+  Object.assign(window, { sim: { aircraft, terrain, cities, guide, startRoute, camera, clouds, goTo, where, screenshot, input, minimap, setCam: (m: CamMode) => { camMode = m; camInit = false; } } });
 }
