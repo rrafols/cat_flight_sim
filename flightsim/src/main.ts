@@ -240,6 +240,12 @@ input.onKey = (code) => {
   else if (code === 'KeyM') minimap.visible = !minimap.visible;
   else if (code === 'KeyR') (guide.route ? stopRoute() : startRoute(0));
   else if (code === 'KeyN') guide.skip();
+  else if (code === 'KeyL') {
+    const w = where();
+    console.log(w.place, w);
+    void navigator.clipboard?.writeText(w.place).catch(() => {});
+    toast(`Position copied<br><small class="mono">${w.place}</small>`);
+  }
   else if (/^Digit[1-9]$/.test(code)) goTo(Number(code.slice(5)) - 1);
   if (!help.hidden && code !== 'KeyH') help.hidden = true;
 };
@@ -366,6 +372,26 @@ goTo(0);
 requestAnimationFrame(tick);
 void loadRegions();
 
+// ---------- Position export (console: where(), key L) ----------
+/** Current aircraft position and heading, plus a line ready to paste into src/places.ts. */
+function where() {
+  const p = aircraft.position;
+  const [lat, lon] = fromUTM(p.x + WORLD_ORIGIN[0], p.y + WORLD_ORIGIN[1]);
+  const camDir = camera.getWorldDirection(new THREE.Vector3());
+  const info = {
+    lat: Number(lat.toFixed(5)),
+    lon: Number(lon.toFixed(5)),
+    alt: Math.round(p.z), // m above sea level
+    heading: Math.round(aircraft.heading), // degrees clockwise from north, where the nose points
+    pitch: Math.round(aircraft.pitch),
+    cameraHeading: Math.round((THREE.MathUtils.radToDeg(Math.atan2(camDir.x, camDir.y)) + 360) % 360),
+    utm: [Math.round(p.x + WORLD_ORIGIN[0]), Math.round(p.y + WORLD_ORIGIN[1])],
+  };
+  const place = `{ name: 'New place', lat: ${info.lat}, lon: ${info.lon}, heading: ${info.heading}, alt: ${info.alt} },`;
+  return { ...info, place };
+}
+Object.assign(window, { where });
+
 if (import.meta.env.DEV) {
-  Object.assign(window, { sim: { aircraft, terrain, cities, guide, startRoute, camera, clouds, goTo, input, minimap, setCam: (m: CamMode) => { camMode = m; camInit = false; } } });
+  Object.assign(window, { sim: { aircraft, terrain, cities, guide, startRoute, camera, clouds, goTo, where, input, minimap, setCam: (m: CamMode) => { camMode = m; camInit = false; } } });
 }

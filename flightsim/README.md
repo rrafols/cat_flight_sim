@@ -23,6 +23,7 @@ npm run build:pages   # static build for GitHub Pages → ../docs (no LiDAR poin
 | 1–9 / "Go to" menu | jump to a place |
 | R / "Guided route" menu | start or stop route 1; follow the orange arrow and pillar |
 | N | skip to the next route waypoint |
+| L | copy the current position as a `places.ts` line (also `where()` in the browser console) |
 | P / H | pause / help |
 
 A gamepad also works: left stick pitch/roll, right stick yaw, triggers throttle, A turbo, B super turbo.
