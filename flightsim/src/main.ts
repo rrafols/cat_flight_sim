@@ -121,7 +121,10 @@ $<HTMLInputElement>('points').addEventListener('change', (e) => {
 });
 $<HTMLInputElement>('cities').addEventListener('change', (e) => {
   cities.visible = (e.target as HTMLInputElement).checked;
-  if (!cities.visible) terrainUniforms.uCityCount.value = 0;
+  if (!cities.visible) {
+    terrainUniforms.uCityCount.value = 0;
+    terrainUniforms.uMaskRect.value.z = 0;
+  }
 });
 $<HTMLInputElement>('invert').addEventListener('change', (e) => {
   input.invertPitch = (e.target as HTMLInputElement).checked;

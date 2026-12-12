@@ -14,6 +14,10 @@ const AREA = { west: -0.6, east: 4.2, south: 40.0, north: 43.4 };
 export const terrainUniforms = {
   uCities: { value: Array.from({ length: 40 }, () => new THREE.Vector4()) },
   uCityCount: { value: 0 },
+  /** Top-down coverage of the loaded city meshes (cities.ts); r = 1 where a mesh is drawn. */
+  uCityMask: { value: null as THREE.Texture | null },
+  /** Mask placement: centre x, y and half-size (m); half-size 0 = no mask. */
+  uMaskRect: { value: new THREE.Vector3() },
 };
 
 /**
@@ -22,15 +26,21 @@ export const terrainUniforms = {
  *
  * Inside towns that have a 3D city mesh loaded, the terrain's depth is pushed back so the mesh
  * (which has its own, sharper ground) wins wherever the two are within a few tens of metres.
+ * That alone fails at grazing angles: a 30 m DEM that is 10 m off on a slope sits 100+ m in front of
+ * the mesh along a low view ray. So wherever the coverage mask says a mesh is drawn, the terrain is
+ * pushed behind everything. The mask is eroded by a texel or two so the mesh's ragged edge keeps the
+ * plain bias and never shows a gap.
  */
 function patchTerrain(shader: THREE.WebGLProgramParametersWithUniforms): void {
   shader.uniforms.uCities = terrainUniforms.uCities;
   shader.uniforms.uCityCount = terrainUniforms.uCityCount;
+  shader.uniforms.uCityMask = terrainUniforms.uCityMask;
+  shader.uniforms.uMaskRect = terrainUniforms.uMaskRect;
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', '#include <common>\nvarying vec3 vWorldPos;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
   shader.fragmentShader = shader.fragmentShader
-    .replace('#include <common>', '#include <common>\nvarying vec3 vWorldPos;\nuniform vec4 uCities[40];\nuniform int uCityCount;')
+    .replace('#include <common>', '#include <common>\nvarying vec3 vWorldPos;\nuniform vec4 uCities[40];\nuniform int uCityCount;\nuniform sampler2D uCityMask;\nuniform vec3 uMaskRect;')
     .replace(
       '#include <map_fragment>',
       `#include <map_fragment>
@@ -51,6 +61,16 @@ function patchTerrain(shader: THREE.WebGLProgramParametersWithUniforms): void {
       // Depth bias in metres along the view axis: enough to sink 30 m DEM bumps under the mesh,
       // and always more than any city tile's own bias (cities.ts, ≤ 25 m + 0.004 × depth).
       float bias = inCity * (40.0 + 0.01 * vFragDepth);
+      if (uMaskRect.z > 0.0 && inCity > 0.0) {
+        vec2 uv = (vWorldPos.xy - uMaskRect.xy) / (2.0 * uMaskRect.z) + 0.5;
+        if (all(greaterThan(uv, vec2(0.002))) && all(lessThan(uv, vec2(0.998)))) {
+          vec2 t = 1.5 / vec2(textureSize(uCityMask, 0));
+          float covered = min(
+            min(texture(uCityMask, uv).r, min(texture(uCityMask, uv + vec2(t.x, 0.0)).r, texture(uCityMask, uv - vec2(t.x, 0.0)).r)),
+            min(texture(uCityMask, uv + vec2(0.0, t.y)).r, texture(uCityMask, uv - vec2(0.0, t.y)).r));
+          bias += step(0.5, covered) * (2000.0 + 3.0 * vFragDepth);
+        }
+      }
       gl_FragDepth = vIsPerspective == 0.0 ? gl_FragCoord.z : log2( vFragDepth + bias ) * logDepthBufFC * 0.5;
       #endif`,
     );
@@ -278,7 +298,7 @@ export class Terrain extends THREE.Group {
       const mat = this.material.clone();
       mat.map = texture;
       mat.onBeforeCompile = patchTerrain;
-      mat.customProgramCacheKey = () => 'terrain-v2';
+      mat.customProgramCacheKey = () => 'terrain-v3';
       const mesh = new THREE.Mesh(g, mat);
       mesh.position.set(built.center[0], built.center[1], 0);
       mesh.matrixAutoUpdate = false;

@@ -5,7 +5,10 @@
 Done 2026-12-11 (`src/cities.ts`, see README). Possible improvements:
 
 - Coverage is approximated by each town's bounding circle (minimap, terrain depth bias, and the
-  tie-break between equally detailed overlapping meshes; finer tiles always win, see cities.ts). A footprint mask texture would be tighter.
+  tie-break between equally detailed overlapping meshes; finer tiles always win, see cities.ts).
+  The terrain additionally uses a top-down coverage mask of the loaded tiles (±4 km around the
+  camera, ~4 m/texel) and is pushed behind the mesh wherever the mask is set; beyond the mask only
+  the circle bias applies, so grazing views of a town more than 4 km away can still show terrain.
 - `public/cities/` is baked by `node scripts/build-cities.mjs` (60 MB); rerun if ICGC updates.
 - Where the mesh ends, the terrain shows a step of a few metres.
 - The 2014–2016 captures (Girona, Lleida, Tarragona…) are coarse; the 2019–2020 ones

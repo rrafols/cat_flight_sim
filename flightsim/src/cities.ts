@@ -83,7 +83,17 @@ function groupFrameAt(origin: [number, number], X: number, Y: number, Z: number)
   return m.setPosition(f0[0] - c.x, f0[1] - c.y, f0[2] - c.z);
 }
 
-type CityUniforms = { uCities: { value: THREE.Vector4[] }; uCityCount: { value: number } };
+type CityUniforms = {
+  uCities: { value: THREE.Vector4[] };
+  uCityCount: { value: number };
+  uCityMask: { value: THREE.Texture | null };
+  uMaskRect: { value: THREE.Vector3 };
+};
+
+/** Coverage mask (terrain.ts): a top-down render of the city tiles around the camera. */
+const MASK_SIZE = 2048; // texels
+const MASK_HALF = 4000; // m; ~3.9 m per texel
+
 
 /**
  * Neighbouring meshes overlap (Barcelona's blocks, Sant Adrià, Badalona…) with the same ground a
@@ -167,6 +177,18 @@ export class Cities extends THREE.Group {
   }
   private raycaster = new THREE.Raycaster();
   private down = new THREE.Vector3(0, 0, -1);
+  private mask = new THREE.WebGLRenderTarget(MASK_SIZE, MASK_SIZE, {
+    format: THREE.RedFormat,
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+    generateMipmaps: false,
+    depthBuffer: false,
+  });
+  private maskCam = new THREE.OrthographicCamera(-MASK_HALF, MASK_HALF, MASK_HALF, -MASK_HALF, 1, 20_000);
+  private maskScene = new THREE.Scene();
+  private maskCentre = new THREE.Vector2(Infinity, Infinity);
+  private maskDirty = true;
+  private markDirty = () => (this.maskDirty = true);
   constructor(
     private renderer: THREE.WebGLRenderer,
     private camera: THREE.PerspectiveCamera,
@@ -176,6 +198,10 @@ export class Cities extends THREE.Group {
   ) {
     super();
     (this.raycaster as THREE.Raycaster & { firstHitOnly: boolean }).firstHitOnly = true;
+    this.maskScene.overrideMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffffff, side: THREE.DoubleSide, fog: false, depthTest: false, depthWrite: false,
+    });
+    uniforms.uCityMask.value = this.mask.texture;
   }
 
   async load(): Promise<void> {
@@ -243,6 +269,7 @@ export class Cities extends THREE.Group {
     t.setCamera(this.camera);
     t.setResolutionFromRenderer(this.camera, this.renderer);
     t.fetchOptions = { mode: 'cors' };
+    for (const ev of ['tile-visibility-change', 'load-model', 'dispose-model'] as const) t.addEventListener(ev, this.markDirty);
     c.tiles = t;
     this.add(t.group);
   }
@@ -252,6 +279,7 @@ export class Cities extends THREE.Group {
     this.remove(c.tiles.group);
     c.tiles.dispose();
     c.tiles = null;
+    this.maskDirty = true;
   }
 
   /** Loaded and drawn towns. */
@@ -273,6 +301,38 @@ export class Cities extends THREE.Group {
       }
     }
     this.uniforms.uCityCount.value = n;
+    this.updateMask(n > 0);
+  }
+
+  /** Re-renders the coverage mask when tiles appear or go, or when the camera nears its edge. */
+  private updateMask(any: boolean): void {
+    const rect = this.uniforms.uMaskRect.value;
+    if (!any) {
+      rect.z = 0;
+      return;
+    }
+    const cam = this.camera.position;
+    if (!this.maskDirty && this.maskCentre.distanceTo(new THREE.Vector2(cam.x, cam.y)) < MASK_HALF / 4) return;
+    this.maskDirty = false;
+    // Snap to whole texels so a moving camera doesn't make the mask edges shimmer.
+    const texel = (2 * MASK_HALF) / MASK_SIZE;
+    this.maskCentre.set(Math.round(cam.x / texel) * texel, Math.round(cam.y / texel) * texel);
+    // Looking straight down: screen right = +x, up = +y, so texture uv maps directly onto world xy.
+    this.maskCam.position.set(this.maskCentre.x, this.maskCentre.y, 10_000);
+    this.maskCam.updateMatrixWorld();
+    const r = this.renderer;
+    const parent = this.parent;
+    const clear = r.getClearColor(new THREE.Color());
+    const alpha = r.getClearAlpha();
+    const target = r.getRenderTarget();
+    this.maskScene.add(this); // a Scene is needed for overrideMaterial; moved back below
+    r.setClearColor(0x000000, 0);
+    r.setRenderTarget(this.mask);
+    r.render(this.maskScene, this.maskCam);
+    r.setRenderTarget(target);
+    r.setClearColor(clear, alpha);
+    parent?.add(this);
+    rect.set(this.maskCentre.x, this.maskCentre.y, MASK_HALF);
   }
 
   /** Height of the city mesh under a world position, or null if none is loaded there. */
